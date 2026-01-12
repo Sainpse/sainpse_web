@@ -96,13 +96,13 @@ export default function About() {
               <div ref={statsRef} className="grid grid-cols-2 gap-8 mb-10">
                 <div className="text-center">
                   <div className="text-5xl md:text-6xl font-bold text-neural mb-2">
-                    <span className="stat-number" data-target="50">0</span>+
+                    <span className="stat-number" data-target="2">0</span>+
                   </div>
                   <p className="text-text-muted text-sm">Projects Delivered</p>
                 </div>
                 <div className="text-center">
                   <div className="text-5xl md:text-6xl font-bold text-gold mb-2">
-                    <span className="stat-number" data-target="98">0</span>%
+                    <span className="stat-number" data-target="100">0</span>%
                   </div>
                   <p className="text-text-muted text-sm">Client Satisfaction</p>
                 </div>
