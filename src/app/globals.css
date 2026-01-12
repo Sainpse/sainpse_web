@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/* ===== SAINPSE EMERGENCE DESIGN SYSTEM ===== */
+/* Neural Architecture - Biological meets Industrial */
+
+@theme {
+  /* Primary Colors */
+  --color-abyss: #05080A;
+  --color-abyss-light: #0A1015;
+  --color-abyss-dark: #020405;
+  
+  /* Neural Cyan - Primary Accent */
+  --color-neural: #00F5FF;
+  --color-neural-glow: #00F5FF80;
+  --color-neural-dim: #00F5FF40;
+  --color-neural-subtle: #00F5FF15;
+  
+  /* Ethics Gold - CTAs and Key Elements */
+  --color-gold: #D4AF37;
+  --color-gold-glow: #D4AF3780;
+  --color-gold-dim: #D4AF3740;
+  --color-gold-subtle: #D4AF3720;
+  
+  /* Surface Colors - Glassmorphism */
+  --color-obsidian: rgba(10, 15, 20, 0.7);
+  --color-obsidian-solid: #0A0F14;
+  --color-obsidian-light: rgba(15, 22, 30, 0.5);
+  --color-obsidian-dark: rgba(5, 8, 12, 0.9);
+  
+  /* Text Colors */
+  --color-text-primary: #F0F4F8;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  
+  /* Typography */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+  
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-mobile: 4rem;
+  
+  /* Border Radius */
+  --radius-glass: 1.5rem;
+  --radius-button: 0.75rem;
+  
+  /* Shadows - Multi-layered for depth */
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 80px rgba(0, 245, 255, 0.05);
+  --shadow-glass-hover: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 100px rgba(0, 245, 255, 0.1);
+  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.3);
+  --shadow-neural: 0 0 40px rgba(0, 245, 255, 0.2);
+  
+  /* Animations */
+  --ease-neural: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-abyss);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--color-neural-dim);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neural-dim);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neural-glow);
+}
+
+/* Glassmorphism Base */
+.glass {
+  background: var(--color-obsidian);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 245, 255, 0.1);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-hover {
+  transition: all var(--duration-normal) var(--ease-neural);
+}
+
+.glass-hover:hover {
+  border-color: rgba(0, 245, 255, 0.25);
+  box-shadow: var(--shadow-glass-hover);
+  transform: translateY(-4px);
+}
+
+/* Neural Glow Effects */
+.neural-glow {
+  text-shadow: 0 0 20px var(--color-neural-glow), 0 0 40px var(--color-neural-dim);
+}
+
+.gold-glow {
+  text-shadow: 0 0 20px var(--color-gold-glow), 0 0 40px var(--color-gold-dim);
+}
+
+/* Button Base Styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-gold) 0%, #B8941F 100%);
+  color: var(--color-abyss);
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-gold);
+  transition: all var(--duration-normal) var(--ease-neural);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.2) 100%);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-neural);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-neural);
+  font-weight: 500;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-neural);
+  transition: all var(--duration-normal) var(--ease-neural);
+}
+
+.btn-secondary:hover {
+  background: var(--color-neural-subtle);
+  box-shadow: var(--shadow-neural);
+}
+
+/* Glitch Animation Keyframes */
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 2px);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(2px, -2px);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-1px, 1px);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(1px, -1px);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-2px, 1px);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes pulse-neural {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes data-stream {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+.animate-scan {
+  animation: scan 2s linear infinite;
+}
+
+/* Typography Utilities */
+.text-gradient-neural {
+  background: linear-gradient(135deg, var(--color-neural) 0%, #00B8C4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-gold) 0%, #F5D76E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Focus States for Accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-neural);
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
