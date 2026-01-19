@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import Navigation from '@/components/ui/Navigation';
 import Footer from '@/components/sections/Footer';
+import JsonLd from '@/components/seo/JsonLd';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -134,8 +135,26 @@ export default function EducationVideos() {
         return () => ctx.revert();
     }, [filteredVideos]);
 
+    // Generate Video Schema
+    const videoSchema = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Sainpse Educational Hub",
+        "description": "Curated insights on AI, Creativity, and Consciousness.",
+        "mainEntity": videos.map(video => ({
+            "@type": "VideoObject",
+            "name": video.title,
+            "description": video.description,
+            "thumbnailUrl": `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
+            "uploadDate": "2024-01-01T00:00:00Z", // Placeholder or dynamic if available
+            "contentUrl": `https://www.youtube.com/watch?v=${video.id}`,
+            "embedUrl": `https://www.youtube.com/embed/${video.id}`
+        }))
+    };
+
     return (
         <>
+            <JsonLd data={videoSchema} />
             <Navigation />
             <main className="min-h-screen bg-abyss text-white pt-32 pb-20 selection:bg-neural selection:text-abyss">
                 {/* Background Elements */}

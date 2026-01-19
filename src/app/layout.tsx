@@ -14,8 +14,17 @@ const robotoMono = Roboto_Mono({
   variable: '--font-roboto-mono',
 });
 
+// Define the base URL relative to environment
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+  : new URL('https://sainpse.ai');
+
 export const metadata: Metadata = {
-  title: 'Sainpse Emergence | Collective Intelligence Solutions',
+  metadataBase: baseUrl,
+  title: {
+    default: 'Sainpse Emergence | Collective Intelligence Solutions',
+    template: '%s | Sainpse Emergence'
+  },
   description: 'Where human intelligence meets artificial emergence. Transforming businesses through the power of collective intelligence - Development, Consulting, and Data Science services.',
   keywords: ['AI', 'collective intelligence', 'software development', 'consulting', 'data science', 'digital transformation'],
   authors: [{ name: 'Sainpse Emergence' }],
